@@ -243,6 +243,52 @@ public:
 
 
 
+vector<int> printingLongestIncreasingSubsequence(vector<int> arr, int n) {
+    vector<int> lis;
+    vector<int> idx(n);
+
+    for (int i = 0; i < n; i++) {
+
+        if (lis.empty() || lis.back() < arr[i]) {
+            lis.push_back(arr[i]);
+            idx[i] = lis.size();
+        }
+        else {
+            auto it = lower_bound(lis.begin(), lis.end(), arr[i]);
+
+            int pos = it - lis.begin();
+
+            *it = arr[i];
+
+            idx[i] = pos + 1;
+        }
+    }
+
+    vector<int> ans;
+
+    int len = lis.size();
+    long long last = LLONG_MAX;
+
+    for (int i = n - 1; i >= 0; i--) {
+
+        if (idx[i] == len && arr[i] < last) {
+            ans.push_back(arr[i]);
+
+            last = arr[i];
+            len--;
+        }
+
+        if (len == 0) break;
+    }
+
+    reverse(ans.begin(), ans.end());
+
+    return ans;
+}
+
+
+
+
 int main(){
     return 0;
 }
