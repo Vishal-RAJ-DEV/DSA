@@ -241,7 +241,7 @@ public:
     }
 };
 
-
+//sir way to find the the lis 
 
 vector<int> printingLongestIncreasingSubsequence(vector<int> arr, int n) {
     vector<int> lis;
@@ -281,6 +281,51 @@ vector<int> printingLongestIncreasingSubsequence(vector<int> arr, int n) {
         if (len == 0) break;
     }
 
+    reverse(ans.begin(), ans.end());
+
+    return ans;
+}
+
+//chat gpt way to find the lis 
+
+vector<int> printingLongestIncreasingSubsequence(vector<int>& arr, int n) {
+
+    vector<int> lis;
+    vector<int> indices;
+    vector<int> parent(n, -1);
+
+    // Step 1: Find LIS using Binary Search
+    for (int i = 0; i < n; i++) {
+
+        int idx = lower_bound(lis.begin(), lis.end(), arr[i]) - lis.begin();
+
+        // Store parent index
+        if (idx > 0) {
+            parent[i] = indices[idx - 1];
+        }
+
+        // Update LIS
+        if (idx == lis.size()) {
+            lis.push_back(arr[i]);
+            indices.push_back(i);
+        }
+        else {
+            lis[idx] = arr[i];
+            indices[idx] = i;
+        }
+    }
+
+    // Step 2: Reconstruct LIS
+    vector<int> ans;
+
+    int curr = indices.back();
+
+    while (curr != -1) {
+        ans.push_back(arr[curr]);
+        curr = parent[curr];
+    }
+
+    // Step 3: Reverse to get correct order
     reverse(ans.begin(), ans.end());
 
     return ans;
